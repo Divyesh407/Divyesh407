@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sanu ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 340px;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 16px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #eee;
+      color: #333;
+      position: fixed;
+    }
+
+    .celebration {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .celebration h2 {
+      color: #ff4d6d;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .celebration p {
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10vh;
+      font-size: 1.5rem;
+      animation: fall 4s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0 }
+      to { opacity: 1 }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(120vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <img src="sanu-photo.jpg" alt="Sanu">
+    <h1>Hey Sanu ❤️</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No 🙈</button>
+    </div>
+  </div>
+
+  <audio id="music" loop>
+    <source src="romantic-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const music = document.getElementById("music");
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    document.addEventListener("mousemove", e => {
+      const rect = noBtn.getBoundingClientRect();
+      const dist = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2)
+      );
+      if (dist < 120) moveNo();
+    });
+
+    document.addEventListener("touchmove", e => {
+      const t = e.touches[0];
+      const rect = noBtn.getBoundingClientRect();
+      const dist = Math.hypot(
+        t.clientX - (rect.left + rect.width / 2),
+        t.clientY - (rect.top + rect.height / 2)
+      );
+      if (dist < 120) moveNo();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      music.play();
+
+      const c = document.createElement("div");
+      c.className = "celebration";
+      c.innerHTML = `
+        <h2>YAY SANU 💘</h2>
+        <p>I knew you'd say yes ❤️<br><br>
+        <strong>Take a screenshot and send it to me 🥹📸</strong></p>
+      `;
+      document.body.appendChild(c);
+
+      for (let i = 0; i < 30; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "💖";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDelay = Math.random() * 1.5 + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+      }
+    });
+  </script>
+
+</body>
+</html>
